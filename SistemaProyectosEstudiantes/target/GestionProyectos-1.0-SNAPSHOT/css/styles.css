@@ -1,0 +1,229 @@
+/* =============================================
+   Sistema de Gestión de Proyectos - UCompensar
+   Archivo: styles.css
+   ============================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    color: #333;
+}
+
+/* ---- Header ---- */
+header {
+    background: #1a3c6e;
+    color: white;
+    padding: 18px 30px;
+}
+
+header h1 {
+    font-size: 1.4rem;
+}
+
+/* ---- Navegación ---- */
+nav {
+    background: #2557a7;
+    display: flex;
+    gap: 4px;
+    padding: 8px 20px;
+    flex-wrap: wrap;
+}
+
+nav button {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 7px 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+nav button:hover,
+nav button.active {
+    background: #1a3c6e;
+}
+
+/* ---- Contenedor principal ---- */
+.container {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+/* ---- Tarjetas ---- */
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+    color: #1a3c6e;
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+    border-bottom: 2px solid #e3eaf3;
+    padding-bottom: 8px;
+}
+
+/* ---- Formularios ---- */
+.form-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.form-row input,
+.form-row select {
+    flex: 1;
+    min-width: 160px;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+    outline: none;
+    border-color: #2557a7;
+}
+
+/* ---- Botones ---- */
+.btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.btn-primary {
+    background: #2557a7;
+    color: white;
+}
+
+.btn-danger {
+    background: #c0392b;
+    color: white;
+}
+
+.btn-refresh {
+    margin-bottom: 10px;
+}
+
+/* ---- Tablas ---- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+th {
+    background: #e3eaf3;
+    color: #1a3c6e;
+    padding: 9px;
+    text-align: left;
+}
+
+td {
+    padding: 8px 9px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+tr:hover td {
+    background: #f7f9fc;
+}
+
+/* ---- Badges de estado ---- */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: bold;
+}
+
+.badge-pendiente {
+    background: #fde8e8;
+    color: #c0392b;
+}
+
+.badge-en_progreso {
+    background: #fef3cd;
+    color: #856404;
+}
+
+.badge-entregado {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* ---- Select dentro de tabla ---- */
+td select {
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    margin-right: 6px;
+    cursor: pointer;
+}
+
+/* ---- Secciones (tabs) ---- */
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+/* ---- Mensaje flotante ---- */
+#msg {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #2ecc71;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    display: none;
+    z-index: 999;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+#msg.error {
+    background: #e74c3c;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1rem;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    nav {
+        gap: 6px;
+    }
+}

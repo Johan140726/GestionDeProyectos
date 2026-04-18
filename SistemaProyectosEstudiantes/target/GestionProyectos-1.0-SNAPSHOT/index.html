@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Proyectos - UCompensar</title>
+    <!-- Hoja de estilos externa -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Mensaje flotante de notificaciones -->
+<div id="msg"></div>
+
+<!-- Encabezado -->
+<header>
+    <h1>🎓 Sistema de Gestión de Proyectos Estudiantiles — UCompensar</h1>
+</header>
+
+<!-- Barra de navegación -->
+<nav>
+    <button class="active" onclick="mostrar('estudiantes')">👨‍🎓 Estudiantes</button>
+    <button onclick="mostrar('docentes')">👨‍🏫 Docentes</button>
+    <button onclick="mostrar('proyectos')">📁 Proyectos</button>
+    <button onclick="mostrar('actividades')">📋 Actividades</button>
+    <button onclick="mostrar('entregables')">📤 Entregables</button>
+</nav>
+
+<div class="container">
+
+    <!-- ===================== ESTUDIANTES ===================== -->
+    <div id="sec-estudiantes" class="section active">
+
+        <div class="card">
+            <h2>Registrar Estudiante</h2>
+            <div class="form-row">
+                <input id="est-nombre" type="text" placeholder="Nombre completo">
+                <input id="est-correo" type="email" placeholder="Correo electrónico">
+                <input id="est-programa" type="text" placeholder="Programa académico">
+            </div>
+            <button class="btn btn-primary" onclick="crearEstudiante()">Registrar</button>
+        </div>
+
+        <div class="card">
+            <h2>Lista de Estudiantes</h2>
+            <button class="btn btn-primary btn-refresh" onclick="cargarEstudiantes()">🔄 Actualizar</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Programa</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-estudiantes"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- ===================== DOCENTES ===================== -->
+    <div id="sec-docentes" class="section">
+
+        <div class="card">
+            <h2>Registrar Docente</h2>
+            <div class="form-row">
+                <input id="doc-nombre" type="text" placeholder="Nombre completo">
+                <input id="doc-correo" type="email" placeholder="Correo electrónico">
+                <input id="doc-area" type="text" placeholder="Área de conocimiento">
+            </div>
+            <button class="btn btn-primary" onclick="crearDocente()">Registrar</button>
+        </div>
+
+        <div class="card">
+            <h2>Lista de Docentes</h2>
+            <button class="btn btn-primary btn-refresh" onclick="cargarDocentes()">🔄 Actualizar</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Área</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-docentes"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- ===================== PROYECTOS ===================== -->
+    <div id="sec-proyectos" class="section">
+
+        <div class="card">
+            <h2>Registrar Proyecto</h2>
+            <div class="form-row">
+                <input id="proy-nombre" type="text" placeholder="Nombre del proyecto">
+                <input id="proy-desc" type="text" placeholder="Descripción">
+            </div>
+            <div class="form-row">
+                <input id="proy-inicio" type="date" title="Fecha de inicio">
+                <input id="proy-fin" type="date" title="Fecha de fin">
+                <select id="proy-docente">
+                    <option value="">-- Seleccionar Docente --</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="crearProyecto()">Registrar</button>
+        </div>
+
+        <div class="card">
+            <h2>Lista de Proyectos</h2>
+            <button class="btn btn-primary btn-refresh" onclick="cargarProyectos()">🔄 Actualizar</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Inicio</th>
+                        <th>Fin</th>
+                        <th>Docente ID</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-proyectos"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- ===================== ACTIVIDADES ===================== -->
+    <div id="sec-actividades" class="section">
+
+        <div class="card">
+            <h2>Registrar Actividad</h2>
+            <div class="form-row">
+                <input id="act-nombre" type="text" placeholder="Nombre de la actividad">
+                <input id="act-desc" type="text" placeholder="Descripción">
+                <input id="act-fecha" type="date" title="Fecha de entrega">
+                <select id="act-proyecto">
+                    <option value="">-- Seleccionar Proyecto --</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="crearActividad()">Registrar</button>
+        </div>
+
+        <div class="card">
+            <h2>Lista de Actividades</h2>
+            <button class="btn btn-primary btn-refresh" onclick="cargarActividades()">🔄 Actualizar</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Fecha Entrega</th>
+                        <th>Proyecto ID</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-actividades"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- ===================== ENTREGABLES ===================== -->
+    <div id="sec-entregables" class="section">
+
+        <div class="card">
+            <h2>Registrar Entregable</h2>
+            <div class="form-row">
+                <select id="ent-actividad">
+                    <option value="">-- Actividad --</option>
+                </select>
+                <select id="ent-estudiante">
+                    <option value="">-- Estudiante --</option>
+                </select>
+                <select id="ent-estado">
+                    <option value="pendiente">Pendiente</option>
+                    <option value="en_progreso">En Progreso</option>
+                    <option value="entregado">Entregado</option>
+                </select>
+                <input id="ent-fecha" type="date" title="Fecha de subida">
+            </div>
+            <button class="btn btn-primary" onclick="crearEntregable()">Registrar</button>
+        </div>
+
+        <div class="card">
+            <h2>Lista de Entregables</h2>
+            <button class="btn btn-primary btn-refresh" onclick="cargarEntregables()">🔄 Actualizar</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Actividad ID</th>
+                        <th>Estudiante ID</th>
+                        <th>Estado</th>
+                        <th>Fecha Subida</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-entregables"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div><!-- /container -->
+
+<!-- Script externo al final del body -->
+<script src="js/app.js"></script>
+
+</body>
+</html>
